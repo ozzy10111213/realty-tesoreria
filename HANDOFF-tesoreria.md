@@ -40,3 +40,10 @@
 - SmartSuite no deja disparar por cambio de un campo de fecha: la fecha del cobro de escrituración se pone al pasar a
   «04 Escriturado»; mientras, el flujo de correos toma la Fecha de Escritura de la Venta.
 - Las condiciones del disparador sólo admiten un grupo (no «A y (B o C)»): el filtro por etapa lo hace n8n.
+
+## 8-dic-2026 (tarde): grupo de Google para las respuestas
+- Gustavo pidió que las respuestas no lleguen a hola@ (cae en respond.io). Se creó en Google Workspace el grupo
+  **administracion@podiorealty.com** («Administración Podio Realty»): acepta remitentes externos, sólo entra quien se invita,
+  miembros gacosta@podiocapital.com, mjardines@podiorealty.com y hola@podiocapital.com.
+- Probado con un correo desde una cuenta externa: llegó al buzón de Gustavo. El flujo de n8n de la prueba quedó archivado.
+- El flujo de solicitudes sigue en prueba y sin publicar, esperando el OK de Gustavo al correo.
