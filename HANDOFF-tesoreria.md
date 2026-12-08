@@ -47,3 +47,7 @@
   miembros gacosta@podiocapital.com, mjardines@podiorealty.com y hola@podiocapital.com.
 - Probado con un correo desde una cuenta externa: llegó al buzón de Gustavo. El flujo de n8n de la prueba quedó archivado.
 - El flujo de solicitudes sigue en prueba y sin publicar, esperando el OK de Gustavo al correo.
+- 8-dic (tarde): Gustavo confirmó **4 % en todas** (incluidas las de su familia y la suya, UP 203). Se capturó 4 % en VTA249,
+  250, 251, 261 y 262 y quedaron sus cobros. Al capturar las cinco a la vez SmartSuite respondió «Too many requests» en
+  cuatro: «Crear cobros» ahora reintenta (5 veces, 5 s) y se reprocesaron. En esas cuatro ventas quedó un comentario
+  viejo de «SmartSuite rechazó el alta», ya superado. Pendiente: VTA247 (Tejocotes) está al 3.5 %, falta que Gustavo confirme.

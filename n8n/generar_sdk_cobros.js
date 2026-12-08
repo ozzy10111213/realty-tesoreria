@@ -108,8 +108,8 @@ const traerCobros = node({ type: 'n8n-nodes-base.httpRequest', version: 4.4, con
   parameters: { method: 'POST', url: 'https://app.smartsuite.com/api/v1/applications/6b180924293ae90ce8af3573/records/list/?limit=1000', authentication: 'genericCredentialType', genericAuthType: 'httpCustomAuth', sendBody: true, specifyBody: 'json', jsonBody: expr('{{ JSON.stringify($json.filtro) }}'), options: {} } } });
 ${code('plan', 'Plan de cobros', planNodo, 1300, 0)}
 ${code('altas', 'Altas', altas, 1560, -160)}
-const crear = node({ type: 'n8n-nodes-base.httpRequest', version: 4.4, config: { name: 'Crear cobros', position: [1820, -160], onError: 'continueRegularOutput', ${cred},
-  parameters: { method: 'POST', url: 'https://app.smartsuite.com/api/v1/applications/6b180924293ae90ce8af3573/records/bulk/', authentication: 'genericCredentialType', genericAuthType: 'httpCustomAuth', sendBody: true, specifyBody: 'json', jsonBody: expr('{{ JSON.stringify($json.alta) }}'), options: { response: { response: { fullResponse: true, neverError: true } } } } } });
+const crear = node({ type: 'n8n-nodes-base.httpRequest', version: 4.4, config: { name: 'Crear cobros', position: [1820, -160], retryOnFail: true, maxTries: 5, waitBetweenTries: 5000, onError: 'continueRegularOutput', ${cred},
+  parameters: { method: 'POST', url: 'https://app.smartsuite.com/api/v1/applications/6b180924293ae90ce8af3573/records/bulk/', authentication: 'genericCredentialType', genericAuthType: 'httpCustomAuth', sendBody: true, specifyBody: 'json', jsonBody: expr('{{ JSON.stringify($json.alta) }}'), options: { response: { response: { fullResponse: true } } } } } });
 ${code('cambios', 'Cambios', cambios, 1560, 0)}
 const aplicar = node({ type: 'n8n-nodes-base.httpRequest', version: 4.4, config: { name: 'Aplicar cambios', position: [1820, 0], retryOnFail: true, maxTries: 2, waitBetweenTries: 5000, onError: 'continueRegularOutput', ${cred},
   parameters: { method: 'PATCH', url: expr('{{ $json.url }}'), authentication: 'genericCredentialType', genericAuthType: 'httpCustomAuth', sendBody: true, specifyBody: 'json', jsonBody: expr('{{ JSON.stringify($json.campos) }}'), options: {} } } });
