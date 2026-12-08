@@ -1,0 +1,42 @@
+# HANDOFF — cobranza de comisiones de Podio Realty
+
+## Estado al 8-dic-2026
+**Hecho y en producción**
+- SmartSuite › Ventas (`6a25f62be026c1cdd8c69dbf`): tabla **Cobros de Comisión** `6b180924293ae90ce8af3573`
+  (Venta `s62a03754a`, Concepto `s5a6eb1169` firma/escritura/otro, Fecha de Cobro `s5770659ff`, Comisión `s41d4d09d8`,
+  IVA `s6af105c43`, Total `sa6c726358`, Cobrado `s78d3a79b2`, Saldo `s8bc8a5bd9`, Forma del Pago `se5dc904e9`
+  por_cobrar/spei/cheque/efectivo, Fecha en que se Cobró `s9e536ece2`, Comprobante `s098535cf7`, Notas `s62669b7d5`).
+- Tabla Ventas `6a263e8c277b3ca4cbf8a345`: pestaña **«Cobranza al cliente»** (Porcentaje `sd4cb2604a`, Comisión más IVA
+  `s589172201`, Comisión Venta `sfbb800b62`, Comisión a Cobrar `sb6d1f06d4`, Cobrada `sf4a9a4bac`, Por Cobrar
+  `s1c7592308`, Enviar solicitudes de cobro `sca6067f21`, lista de cobros `sfgrq9b3`) y pestaña **«Repartición interna»**
+  (antes «Pagos de Comisiones»; la tabla «Abonos de Comision» `6a3c5b1e76774ed8df227549` ahora se llama «Repartos de Comisión»).
+- n8n **«REALTY - Comisiones: generar cobros»** `gLgs2Meuc8nHCoQg` (publicado). Lo dispara la automatización de SmartSuite
+  **«Venta firmada > Cobros de comisión»** `e560f1d0-3fd6-4000-93ec-8ca3b1388805`: cuando la etapa pasa a 03/04 o cambian
+  el Porcentaje o «Comisión más IVA». Crea lo que falte sin duplicar, prende la palomita de envío y comenta en la Venta.
+  Si falta el porcentaje, no crea nada y lo dice en un comentario. Gasto: 3 a 5 llamadas por venta firmada.
+- Cobros creados: VTA239 y VTA240 ($51,200 + $51,200 cada una) y VTA247 ($40,250 + $40,250, el segundo sin fecha).
+
+**Construido, en prueba, sin publicar**
+- n8n **«REALTY - Comisiones: solicitudes de cobro»** `jkLrtONoPeEeFPz6`: diario 9:15, desde hola@ (credencial
+  `holaPodioGmail01`), responder a hola@, copia a Gustavo y Mireya; bitácora en la data table `SVhZm0QilfvPim5J`
+  (solución `realty-comisiones`). Avisa 7 días antes, manda la solicitud al llegar la fecha (una vez) y un recordatorio
+  por semana. `MODO = 'prueba'`: sólo a gacosta@. El 8-dic se mandaron 3 muestras a Gustavo.
+  Gasto en real: 1 llamada al día sin trabajo, 3 con correos (menos de 100 al mes).
+
+## Para pasarlo a real (sólo con OK de Gustavo a la muestra)
+1. `MODO = 'real'` en el nodo «Configuración» (o `MODO=real node n8n/generar_sdk_solicitudes.js`) y publicar el flujo.
+2. Ojo: al publicarlo, la primera mañana saldrán las solicitudes de la firma de VTA239, VTA240 y VTA247.
+
+## Pendientes de Gustavo
+- Aprobar (o corregir) el correo de muestra.
+- A qué cuenta se deposita la comisión (hoy el correo pide responder para recibir los datos bancarios).
+- Capturar Porcentaje de Comisión en VTA249, VTA250, VTA251, VTA261 y VTA262: al capturarlo se generan solos sus cobros.
+- La tabla «Repartos de Comisión» trae 25 registros viejos que mezclan cobros al propietario con repartos internos:
+  revisar cuáles son cobros reales para pasarlos a «Cobros de Comisión».
+- El botón «Recibo de comisión» del robot de ofertas sigue con la lógica anterior (lee `s8dcf79a90`); cambiarlo requiere
+  la MacBook (clasp).
+
+## Notas técnicas
+- SmartSuite no deja disparar por cambio de un campo de fecha: la fecha del cobro de escrituración se pone al pasar a
+  «04 Escriturado»; mientras, el flujo de correos toma la Fecha de Escritura de la Venta.
+- Las condiciones del disparador sólo admiten un grupo (no «A y (B o C)»): el filtro por etapa lo hace n8n.
