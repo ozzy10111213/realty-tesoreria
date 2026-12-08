@@ -18,7 +18,7 @@
 
 **Construido, en prueba, sin publicar**
 - n8n **«REALTY - Comisiones: solicitudes de cobro»** `jkLrtONoPeEeFPz6`: diario 9:15, desde hola@ (credencial
-  `holaPodioGmail01`), responder a hola@, copia a Gustavo y Mireya; bitácora en la data table `SVhZm0QilfvPim5J`
+  `holaPodioGmail01`), responder a administracion@podiorealty.com (hola@ cae en respond.io; decisión de Gustavo, 8-dic), copia a Gustavo, Mireya y hola@; bitácora en la data table `SVhZm0QilfvPim5J`
   (solución `realty-comisiones`). Avisa 7 días antes, manda la solicitud al llegar la fecha (una vez) y un recordatorio
   por semana. `MODO = 'prueba'`: sólo a gacosta@. El 8-dic se mandaron 3 muestras a Gustavo.
   Gasto en real: 1 llamada al día sin trabajo, 3 con correos (menos de 100 al mes).

@@ -26,8 +26,8 @@ const C = {
   pEmail: 'uhh69ksz7o' };
 return [{ json: { MODO, HOY: hoy, DIAS_ANTES: 7, C,
   PRUEBA_PARA: 'gacosta@podiocapital.com',
-  COPIA: ['gacosta@podiocapital.com', 'mjardines@podiorealty.com'],
-  RESPONDER_A: 'hola@podiocapital.com', REMITENTE: 'Podio Realty', SOLUCION: 'realty-comisiones',
+  COPIA: ['gacosta@podiocapital.com', 'mjardines@podiorealty.com', 'hola@podiocapital.com'],
+  RESPONDER_A: 'administracion@podiorealty.com', REMITENTE: 'Podio Realty', SOLUCION: 'realty-comisiones',
   filtroVentas: { filter: { operator: 'and', fields: [{ field: C.enviar, comparison: 'is', value: true }] } },
   filtroCobros: { filter: { operator: 'and', fields: [{ field: C.cForma, comparison: 'is', value: C.POR_COBRAR }] } } } }];
 `;
