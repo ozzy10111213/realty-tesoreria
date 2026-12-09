@@ -79,3 +79,6 @@
 - Primer recordatorio: al menos 7 días después de la solicitud (nodo «Avisos enviados» anota también la semana siguiente).
 - Sin probar en vivo: la llamada generar cobros → solicitudes (se verá en la próxima firma real) y el Para con administracion@ (primer envío real).
 - Pendiente: mensaje informativo para Mireya en «Realty Sistemas», con capturas (pedido de Gustavo).
+- **Piloto real 8-dic 7:15 PM** (pedido de Gustavo, con su AP 203 / VTA249): ejecución 176748, 1 correo real de hola@, Para = propietario +
+  administracion@, sin CC; llegó al buzón de Gustavo; bitácora en modo real (solicitud, vencido-5 y vencido-6). VTA249 ya no sale el 9-dic;
+  el primer envío de las 9:15 será de 6 ventas. Se hizo limitando en borrador «Ventas con solicitud» a esa venta y revirtiendo enseguida.
