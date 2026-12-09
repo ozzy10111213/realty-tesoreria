@@ -11,7 +11,7 @@ const lista = (v, name, tabla, cuerpo, x, extra) => `const ${v} = node({ type: '
   parameters: { method: 'POST', url: 'https://app.smartsuite.com/api/v1/applications/${tabla}/records/list/?limit=1000', authentication: 'genericCredentialType', genericAuthType: 'httpCustomAuth', sendBody: true, specifyBody: 'json', jsonBody: expr(${J(cuerpo)}), options: { timeout: 120000 } } } });`;
 
 const configuracion = `/* Solicitudes de cobro de comisión al propietario (Podio Realty), cada mañana.
- * MODO: 'prueba' = todo llega sólo a PRUEBA_PARA (nada al propietario) · 'real' = llega al propietario, con copia a COPIA.
+ * MODO: 'prueba' = todo llega sólo a PRUEBA_PARA (nada al propietario) · 'real' = va dirigido (Para) al propietario y a COPIA = administracion@, el grupo que reenvía a Mireya y Gustavo; sin CC.
  * No pasar a 'real' sin el OK de Gustavo al correo de muestra. */
 const MODO = '${MODO}';
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
@@ -26,7 +26,7 @@ const C = {
   pEmail: 'uhh69ksz7o' };
 return [{ json: { MODO, HOY: hoy, DIAS_ANTES: 7, C,
   PRUEBA_PARA: 'gacosta@podiocapital.com',
-  COPIA: ['gacosta@podiocapital.com', 'mjardines@podiorealty.com', 'hola@podiocapital.com'],
+  COPIA: ['administracion@podiorealty.com'],
   RESPONDER_A: 'administracion@podiorealty.com', REMITENTE: 'Podio Realty', SOLUCION: 'realty-comisiones',
   filtroVentas: { filter: { operator: 'and', fields: [{ field: C.enviar, comparison: 'is', value: true }] } },
   filtroCobros: { filter: { operator: 'and', fields: [{ field: C.cForma, comparison: 'is', value: C.POR_COBRAR }] } } } }];
@@ -77,7 +77,7 @@ const yaSeAviso = node({ type: 'n8n-nodes-base.dataTable', version: 1.1, config:
 ${lista('traerPropietarios', 'Traer propietarios', '6a263e4ddb13bc174293cb59', '{{ JSON.stringify({}) }}', 1680, 'executeOnce: true, ')}
 ${code('armar', 'Armar correos', correos, 1920, 0)}
 const enviar = node({ type: 'n8n-nodes-base.gmail', version: 2.2, config: { name: 'Enviar correo', position: [2160, 0], credentials: { gmailOAuth2: { id: 'holaPodioGmail01', name: 'hola@podiocapital.com' } },
-  parameters: { resource: 'message', operation: 'send', sendTo: expr('{{ $json.para }}'), subject: expr('{{ $json.asunto }}'), emailType: 'html', message: expr('{{ $json.html }}'), options: { appendAttribution: false, ccList: expr('{{ $json.cc }}'), replyTo: expr('{{ $json.responderA }}'), senderName: expr('{{ $json.remitente }}') } } } });
+  parameters: { resource: 'message', operation: 'send', sendTo: expr("{{ [$json.para, $json.cc].filter(Boolean).join(', ') }}"), subject: expr('{{ $json.asunto }}'), emailType: 'html', message: expr('{{ $json.html }}'), options: { appendAttribution: false, replyTo: expr('{{ $json.responderA }}'), senderName: expr('{{ $json.remitente }}') } } } });
 ${code('enviados', 'Avisos enviados', enviados, 2400, 0)}
 const bitacora = node({ type: 'n8n-nodes-base.dataTable', version: 1.1, config: { name: 'Registrar en bitácora', position: [2640, 0], parameters: { resource: 'row', operation: 'insert', dataTableId: { __rl: true, mode: 'id', value: 'SVhZm0QilfvPim5J' }, columns: { mappingMode: 'defineBelow', value: { ${valores} }, schema: ${JSON.stringify(schema)} } } } });
 

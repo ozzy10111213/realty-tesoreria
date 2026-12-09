@@ -60,3 +60,10 @@
 - No se agregó «Comisión por Cobrar ($)» a las vistas: en las 43 ventas viejas (sin cobros registrados) muestra la comisión completa
   como pendiente y confunde.
 - Por confirmar: que el rollup con filtro «hoy» se recalcule solo cuando un cobro pasa su fecha (revisar cuando venza el siguiente).
+
+## 8-dic-2026 (noche): destinatarios del correo
+- Gustavo: el correo sale de hola@ y va dirigido (Para) al propietario y a administracion@podiorealty.com; **sin CC** a nadie
+  (el grupo ya reenvía a Mireya y a él). Hecho en el flujo (sin publicar, MODO prueba): `COPIA = ['administracion@…']` y el nodo
+  «Enviar correo» une `para + cc` en el Para, sin `ccList`. No se pudo ver en una corrida de prueba (en prueba todo va sólo a gacosta@).
+- Vistas «Todos» y «Ventas Activos» con el formato que él armó: ID Venta, comentarios, Propietario, Status, Precio, Comisión Venta,
+  Comisión Vencida, interruptor. Saldo del cobro (`s8bc8a5bd9`) sin decimales.
