@@ -75,6 +75,14 @@ const cols = ['clave', 'modo', 'solucion', 'venta', 'etapa', 'enviado_a', 'saldo
 const schema = cols.map(c => ({ id: c, displayName: c, required: false, defaultMatch: false, display: true, type: c === 'saldo' ? 'number' : 'string', canBeUsedToMatch: true }));
 const valores = cols.map(c => `${c}: expr('{{ $json.${c} }}')`).join(', ');
 
+const ecosCode = `/* respond.io registra todo correo que sale de hola@ y, si no conoce al destinatario, crea un contacto «Prospecto».
+ * Se manda a «REALTY - Correos del robot: no son prospectos» (realty-agente-whatsapp) el id de Gmail de cada envío para marcar ese contacto. */
+const correos = $('Armar correos').all();
+return $input.all().map((e, i) => {
+  const o = correos[e.pairedItem ? e.pairedItem.item ?? i : i] || correos[i];
+  return { json: { gmailId: e.json.id, para: o.json.para, motivo: 'solicitud de cobro de comisión ' + o.json.venta } };
+}).filter((x) => x.json.gmailId && x.json.para);
+`;
 process.stdout.write(`import { workflow, node, trigger, expr } from '@n8n/workflow-sdk';
 
 const diario = trigger({ type: 'n8n-nodes-base.scheduleTrigger', version: 1.2, config: { name: 'Cada mañana 9:15', position: [0, 0], parameters: { rule: { interval: [{ field: 'cronExpression', expression: '15 9 * * *' }] } } } });
@@ -93,9 +101,13 @@ const enviar = node({ type: 'n8n-nodes-base.gmail', version: 2.2, config: { name
 ${code('enviados', 'Avisos enviados', enviados, 2400, 0)}
 const bitacora = node({ type: 'n8n-nodes-base.dataTable', version: 1.1, config: { name: 'Registrar en bitácora', position: [2640, 0], parameters: { resource: 'row', operation: 'insert', dataTableId: { __rl: true, mode: 'id', value: 'SVhZm0QilfvPim5J' }, columns: { mappingMode: 'defineBelow', value: { ${valores} }, schema: ${JSON.stringify(schema)} } } } });
 
+const ecos = node({ type: 'n8n-nodes-base.code', version: 2, config: { name: 'Correos para respond.io', position: [2400, 200], onError: 'continueRegularOutput', parameters: { mode: 'runOnceForAllItems', language: 'javaScript', jsCode: ${J(ecosCode)} } } });
+const marcar = node({ type: 'n8n-nodes-base.executeWorkflow', version: 1.2, config: { name: 'Marcar en respond.io', position: [2640, 200], onError: 'continueRegularOutput',
+  parameters: { workflowId: { __rl: true, mode: 'id', value: 'RFE8r2KFNJw4efQQ' }, workflowInputs: { mappingMode: 'defineBelow', value: {} }, mode: 'once', options: { waitForSubWorkflow: false } } } });
 export default workflow('realty-comisiones-solicitudes', 'REALTY - Comisiones: solicitudes de cobro')
   .add(diario).to(configuracion)
   .add(manual).to(configuracion)
   .add(alGenerar).to(configuracion)
-  .add(configuracion).to(traerVentas).to(ventas).to(traerCobros).to(porAvisar).to(yaSeAviso).to(traerPropietarios).to(armar).to(enviar).to(enviados).to(bitacora);
+  .add(configuracion).to(traerVentas).to(ventas).to(traerCobros).to(porAvisar).to(yaSeAviso).to(traerPropietarios).to(armar).to(enviar).to(enviados).to(bitacora)
+  .add(enviar).to(ecos).to(marcar);
 `);

@@ -97,3 +97,8 @@
   administracion@ les llega a Mireya y a él. Falta ver en vivo sólo el disparo generar cobros → solicitudes (próxima firma real).
 - **Primer envío programado, 9-dic 9:15 AM** (ejecución 179563): 6 solicitudes reales enviadas sin errores (VTA239, 240, 250, 251, 261, 262) y
   bitácora escrita (18 filas, con la semana siguiente anotada). Próximo recordatorio de cada una: al menos 7 días después.
+- **9-dic-2026 (tarde): propietarios como «Prospecto» en respond.io.** No era copia a hola@: respond.io registra todo correo que
+  sale de hola@ y creó un contacto «Prospecto» por propietario. Con OK de Gustavo, «solicitudes de cobro» ahora llama tras enviar
+  al subflujo `RFE8r2KFNJw4efQQ` («Correos del robot: no son prospectos», repo realty-agente-whatsapp) que los marca «Tipo: No es
+  prospecto». Nodos nuevos: «Correos para respond.io» → «Marcar en respond.io» (no esperan; no cambian correo ni bitácora).
+  Publicado (versión 7d8326b4). Los 6 contactos de hoy y el de gacosta@ ya quedaron corregidos.
