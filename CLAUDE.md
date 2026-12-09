@@ -52,12 +52,14 @@ SmartSuite › Ventas (Realty): la Venta pasa a «03 Contrato firmado»
    ▼
 n8n «REALTY - Comisiones: generar cobros»  ──► crea 2 registros en «Cobros de Comisión» y comenta en la Venta
    ▼
-n8n «REALTY - Comisiones: solicitudes de cobro» (diario 9:15) ──► correo al propietario desde hola@
+n8n «REALTY - Comisiones: solicitudes de cobro» (al generarse los cobros y diario 9:15) ──► correo al propietario desde hola@
 ```
 
 ## Reglas del proyecto
-- **Nada se le manda a un propietario sin OK de Gustavo.** El flujo de correos vive en `MODO = 'prueba'` (todo llega sólo a
-  gacosta@) y sin publicar hasta que apruebe la muestra.
+- **Los correos a propietarios están activos desde el 8-dic-2026** (OK de Gustavo): `MODO = 'real'`, flujo publicado. Sólo salen de
+  ventas con el interruptor «Enviar solicitudes de cobro» prendido; van al propietario y a administracion@podiorealty.com, sin CC.
+  Cambios al texto, a los destinatarios o a los tiempos: mostrar a Gustavo antes de publicar. Para probar sin tocar a nadie:
+  `MODO=prueba` (todo llega sólo a gacosta@).
 - Comisión **sin IVA** por defecto; con IVA sólo si la Venta tiene prendido «Comisión más IVA» (16 % aparte).
 - No está decidido a qué cuenta se deposita: el correo no trae datos bancarios (pide responder para recibirlos).
 - «Cobros de Comisión» = lo que se le cobra al propietario. «Repartos de Comisión» = cómo se reparte adentro. No mezclar.

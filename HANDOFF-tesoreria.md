@@ -1,6 +1,16 @@
 # HANDOFF — cobranza de comisiones de Podio Realty
 
-## Estado al 8-dic-2026
+## Resumen vigente (8-dic-2026, noche): TODO ACTIVO
+- Cobros: se generan solos al pasar la Venta a «03 Contrato firmado» (50 % firma con fecha de ese día, 50 % escrituración).
+- Correos: en real. Solicitud de la firma el mismo día; aviso previo (7 días) y solicitud de la escrituración; recordatorio semanal
+  de lo vencido, el primero al menos 7 días después de la solicitud. Sólo ventas con el interruptor prendido.
+  De hola@, Para = propietario + administracion@podiorealty.com (grupo que reenvía a Mireya y Gustavo), sin CC.
+- Vistas de Ventas con el interruptor y «Comisión Vencida ($)». Detalle y pruebas: secciones fechadas al final.
+- Pendientes (decisiones de Gustavo): cuenta bancaria en el correo; VTA247 con interruptor apagado; 25 repartos viejos mezclados;
+  botón «Recibo de comisión» del robot de ofertas (requiere MacBook); 43 ventas anteriores sin cobros registrados.
+- Sin ver en vivo: el disparo generar cobros → solicitudes (próxima firma real; la corrida de 9:15 es el respaldo).
+
+## Estado al 8-dic-2026 (mañana; histórico)
 **Hecho y en producción**
 - SmartSuite › Ventas (`6a25f62be026c1cdd8c69dbf`): tabla **Cobros de Comisión** `6b180924293ae90ce8af3573`
   (Venta `s62a03754a`, Concepto `s5a6eb1169` firma/escritura/otro, Fecha de Cobro `s5770659ff`, Comisión `s41d4d09d8`,
