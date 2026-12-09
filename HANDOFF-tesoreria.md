@@ -95,3 +95,5 @@
 - **Prueba de cierre por pago (8-dic, VTA249):** se registró un pago de prueba ($74,000, SPEI) en el cobro de la firma → «Comisión Vencida» quedó
   vacía, «Comisión Cobrada» $74,000 y la corrida (176758) no encontró nada por avisar. Se revirtió a Por Cobrar / $0. Gustavo confirmó que
   administracion@ les llega a Mireya y a él. Falta ver en vivo sólo el disparo generar cobros → solicitudes (próxima firma real).
+- **Primer envío programado, 9-dic 9:15 AM** (ejecución 179563): 6 solicitudes reales enviadas sin errores (VTA239, 240, 250, 251, 261, 262) y
+  bitácora escrita (18 filas, con la semana siguiente anotada). Próximo recordatorio de cada una: al menos 7 días después.
