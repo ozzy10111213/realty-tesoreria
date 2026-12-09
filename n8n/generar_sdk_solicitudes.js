@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path');
 const logica = fs.readFileSync(path.join(__dirname, 'solicitudes-correo.js'), 'utf8').replace(/if \(typeof module[^\n]*\n?/, '');
 const [logAvisar, logCorreos] = (() => { const i = logica.indexOf('\nfunction armarCorreos'); return [logica.slice(0, i) + '\n', logica.slice(i + 1)]; })();
-const MODO = process.env.MODO === 'real' ? 'real' : 'prueba';
+const MODO = process.env.MODO === 'prueba' ? 'prueba' : 'real';   /* en real desde el 8-dic-2026 (OK de Gustavo) */
 const J = (s) => JSON.stringify(s);
 const cred = "credentials: { httpCustomAuth: { id: 'wfJE5hPPWp9W2AJr', name: 'SmartSuite' } }";
 const code = (v, name, js, x, y) => `const ${v} = node({ type: 'n8n-nodes-base.code', version: 2, config: { name: ${J(name)}, position: [${x}, ${y}], parameters: { mode: 'runOnceForAllItems', language: 'javaScript', jsCode: ${J(js)} } } });`;
@@ -12,7 +12,7 @@ const lista = (v, name, tabla, cuerpo, x, extra) => `const ${v} = node({ type: '
 
 const configuracion = `/* Solicitudes de cobro de comisión al propietario (Podio Realty), cada mañana.
  * MODO: 'prueba' = todo llega sólo a PRUEBA_PARA (nada al propietario) · 'real' = va dirigido (Para) al propietario y a COPIA = administracion@, el grupo que reenvía a Mireya y Gustavo; sin CC.
- * No pasar a 'real' sin el OK de Gustavo al correo de muestra. */
+ * En 'real' desde el 8-dic-2026, con el OK de Gustavo. */
 const MODO = '${MODO}';
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
 const C = {
@@ -49,14 +49,25 @@ const ventas = $('Ventas con solicitud').first().json.ventas;
 const propietarios = $input.first().json.items || [];
 return armarCorreos(pendientes, ventas, propietarios, cfg.C, cfg).map(x => ({ json: x }));
 `;
-const enviados = `/* Una fila por aviso mandado, para la bitácora (evita repetirlo). */
+const enviados = `/* Una fila por aviso mandado, para la bitácora (evita repetirlo).
+ * Si la solicitud salió junto con el recordatorio de la semana en curso (cobro que ya estaba vencido), se anota también
+ * la semana siguiente: así el primer recordatorio llega al menos 7 días después de la solicitud. */
 const correos = $('Armar correos').all();
 const enviados = $input.all();
 const salida = [];
 for (let i = 0; i < enviados.length; i++) {
   if (!enviados[i].json.id) continue;   /* Gmail no confirmó el envío */
   const origen = correos[enviados[i].pairedItem ? enviados[i].pairedItem.item ?? i : i] || correos[i];
-  for (const f of origen.json.filas) salida.push({ json: f });
+  const filas = origen.json.filas;
+  for (const f of filas) {
+    salida.push({ json: f });
+    const m = /^(.*\\|vencido-)(\\d+)$/.exec(f.clave);
+    const cobro = f.clave.split('|')[0];
+    if (m && filas.some(g => g.etapa === 'solicitud' && g.clave.split('|')[0] === cobro)) {
+      const n = Number(m[2]) + 1;
+      salida.push({ json: Object.assign({}, f, { clave: m[1] + n, etapa: 'vencido-' + n }) });
+    }
+  }
 }
 return salida;
 `;

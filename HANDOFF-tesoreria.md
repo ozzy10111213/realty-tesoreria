@@ -70,3 +70,12 @@
 - **Solicitud el mismo día de la firma** (pedido de Gustavo): «generar cobros» llama a «solicitudes de cobro» al terminar (nodo «Mandar solicitud hoy»
   → disparador «Al generarse cobros»). La bitácora evita repetir con la corrida de 9:15. Ambos cambios están en BORRADOR en n8n:
   falta publicar los dos flujos (con OK) y probar de punta a punta. Para la firma no existe aviso «previo»: el cobro nace el día de la firma.
+
+## ACTIVADO el 8-dic-2026, 7:10 PM (OK de Gustavo: «adelante con todo»)
+- «solicitudes de cobro» `jkLrtONoPeEeFPz6` publicado en **MODO real** (zona horaria CDMX); «generar cobros» `gLgs2Meuc8nHCoQg` republicado con la llamada.
+- Para apagar de emergencia: despublicar `jkLrtONoPeEeFPz6` o apagar el interruptor de la venta.
+- Prueba final en modo prueba (ejecución 176723): 5 correos a gacosta@, bitácora correcta. Primer envío real: 9-dic 9:15 AM, 7 ventas
+  (VTA239, 240, 249, 250, 251, 261, 262; VTA247 con interruptor apagado por Gustavo), $366,600.
+- Primer recordatorio: al menos 7 días después de la solicitud (nodo «Avisos enviados» anota también la semana siguiente).
+- Sin probar en vivo: la llamada generar cobros → solicitudes (se verá en la próxima firma real) y el Para con administracion@ (primer envío real).
+- Pendiente: mensaje informativo para Mireya en «Realty Sistemas», con capturas (pedido de Gustavo).
