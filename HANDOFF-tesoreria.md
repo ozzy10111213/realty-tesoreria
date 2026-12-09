@@ -82,3 +82,6 @@
 - **Piloto real 8-dic 7:15 PM** (pedido de Gustavo, con su AP 203 / VTA249): ejecución 176748, 1 correo real de hola@, Para = propietario +
   administracion@, sin CC; llegó al buzón de Gustavo; bitácora en modo real (solicitud, vencido-5 y vencido-6). VTA249 ya no sale el 9-dic;
   el primer envío de las 9:15 será de 6 ventas. Se hizo limitando en borrador «Ventas con solicitud» a esa venta y revirtiendo enseguida.
+- **Prueba de cierre por pago (8-dic, VTA249):** se registró un pago de prueba ($74,000, SPEI) en el cobro de la firma → «Comisión Vencida» quedó
+  vacía, «Comisión Cobrada» $74,000 y la corrida (176758) no encontró nada por avisar. Se revirtió a Por Cobrar / $0. Gustavo confirmó que
+  administracion@ les llega a Mireya y a él. Falta ver en vivo sólo el disparo generar cobros → solicitudes (próxima firma real).
