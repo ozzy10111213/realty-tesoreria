@@ -67,3 +67,6 @@
   «Enviar correo» une `para + cc` en el Para, sin `ccList`. No se pudo ver en una corrida de prueba (en prueba todo va sólo a gacosta@).
 - Vistas «Todos» y «Ventas Activos» con el formato que él armó: ID Venta, comentarios, Propietario, Status, Precio, Comisión Venta,
   Comisión Vencida, interruptor. Saldo del cobro (`s8bc8a5bd9`) sin decimales.
+- **Solicitud el mismo día de la firma** (pedido de Gustavo): «generar cobros» llama a «solicitudes de cobro» al terminar (nodo «Mandar solicitud hoy»
+  → disparador «Al generarse cobros»). La bitácora evita repetir con la corrida de 9:15. Ambos cambios están en BORRADOR en n8n:
+  falta publicar los dos flujos (con OK) y probar de punta a punta. Para la firma no existe aviso «previo»: el cobro nace el día de la firma.

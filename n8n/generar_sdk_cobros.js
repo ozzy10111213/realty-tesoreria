@@ -117,11 +117,14 @@ ${code('comentarios', 'Comentarios', comentarios, 1560, 160)}
 const comentar = node({ type: 'n8n-nodes-base.httpRequest', version: 4.4, config: { name: 'Comentar en la venta', position: [1820, 160], retryOnFail: true, maxTries: 2, waitBetweenTries: 5000, onError: 'continueRegularOutput', ${cred},
   parameters: { method: 'POST', url: 'https://app.smartsuite.com/api/v1/comments/', authentication: 'genericCredentialType', genericAuthType: 'httpCustomAuth', sendBody: true, specifyBody: 'json', jsonBody: expr('{{ JSON.stringify($json.comentario) }}'), options: {} } } });
 
+const solicitar = node({ type: 'n8n-nodes-base.executeWorkflow', version: 1.2, config: { name: 'Mandar solicitud hoy', position: [2060, 160], executeOnce: true, onError: 'continueRegularOutput',
+  parameters: { workflowId: { __rl: true, mode: 'id', value: 'jkLrtONoPeEeFPz6' }, workflowInputs: { mappingMode: 'defineBelow', value: {} }, mode: 'once', options: { waitForSubWorkflow: false } } } });
+
 export default workflow('realty-comisiones-generar-cobros', 'REALTY - Comisiones: generar cobros')
   .add(webhook).to(configuracion)
   .add(manual).to(configuracion)
   .add(configuracion).to(traerVenta).to(preparar).to(traerCobros).to(plan)
   .add(plan).to(altas).to(crear)
   .add(plan).to(cambios).to(aplicar)
-  .add(plan).to(comentarios).to(comentar);
+  .add(plan).to(comentarios).to(comentar).to(solicitar);
 `);

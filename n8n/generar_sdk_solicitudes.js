@@ -68,6 +68,7 @@ process.stdout.write(`import { workflow, node, trigger, expr } from '@n8n/workfl
 
 const diario = trigger({ type: 'n8n-nodes-base.scheduleTrigger', version: 1.2, config: { name: 'Cada mañana 9:15', position: [0, 0], parameters: { rule: { interval: [{ field: 'cronExpression', expression: '15 9 * * *' }] } } } });
 const manual = trigger({ type: 'n8n-nodes-base.manualTrigger', version: 1, config: { name: 'Correr a mano', position: [0, 200], parameters: {} } });
+const alGenerar = trigger({ type: 'n8n-nodes-base.executeWorkflowTrigger', version: 1.1, config: { name: 'Al generarse cobros', position: [0, 400], parameters: { inputSource: 'passthrough' } } });
 ${code('configuracion', 'Configuración', configuracion, 240, 0)}
 ${lista('traerVentas', 'Traer ventas con solicitud', '6a263e8c277b3ca4cbf8a345', '{{ JSON.stringify($json.filtroVentas) }}', 480)}
 ${code('ventas', 'Ventas con solicitud', ventas, 720, 0)}
@@ -84,5 +85,6 @@ const bitacora = node({ type: 'n8n-nodes-base.dataTable', version: 1.1, config: 
 export default workflow('realty-comisiones-solicitudes', 'REALTY - Comisiones: solicitudes de cobro')
   .add(diario).to(configuracion)
   .add(manual).to(configuracion)
+  .add(alGenerar).to(configuracion)
   .add(configuracion).to(traerVentas).to(ventas).to(traerCobros).to(porAvisar).to(yaSeAviso).to(traerPropietarios).to(armar).to(enviar).to(enviados).to(bitacora);
 `);
