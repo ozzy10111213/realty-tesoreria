@@ -51,3 +51,12 @@
   250, 251, 261 y 262 y quedaron sus cobros. Al capturar las cinco a la vez SmartSuite respondió «Too many requests» en
   cuatro: «Crear cobros» ahora reintenta (5 veces, 5 s) y se reprocesaron. En esas cuatro ventas quedó un comentario
   viejo de «SmartSuite rechazó el alta», ya superado. Pendiente: VTA247 (Tejocotes) está al 3.5 %, falta que Gustavo confirme.
+
+## 9-dic-2026: interruptor y comisión vencida en las vistas
+- Campo nuevo en Ventas, pestaña «Cobranza al cliente»: **«Comisión Vencida ($)»** `sb5f90624c` (rollup: suma del Saldo `s8bc8a5bd9`
+  de los cobros con Fecha de Cobro ≤ hoy y Forma del Pago «Por cobrar»). Verificado: 8 ventas, total $406,850.
+- Columnas «Enviar solicitudes de cobro» `sca6067f21` y «Comisión Vencida ($)» agregadas a las vistas de Ventas: «Todos»
+  `6a263e8c277b3ca4cbf8a3cf`, «Ventas Activos» `6a263e8c277b3ca4cbf8a3d0` y las personales «Todos GA» / «Activas GA».
+- No se agregó «Comisión por Cobrar ($)» a las vistas: en las 43 ventas viejas (sin cobros registrados) muestra la comisión completa
+  como pendiente y confunde.
+- Por confirmar: que el rollup con filtro «hoy» se recalcule solo cuando un cobro pasa su fecha (revisar cuando venza el siguiente).
